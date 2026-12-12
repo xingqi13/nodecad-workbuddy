@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.5.2'
+VERSION = '1.5.3'
 FILES = (
     'LICENSE', 'SKILL.md', 'assets/icon.png', 'scripts/requirements.txt',
     *('examples/' + n + '.json' for n in ('flashing-study-test', 'floor-study', 'parapet-test')),

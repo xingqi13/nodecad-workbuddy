@@ -2,16 +2,16 @@
 
 NodeCAD 按中文要求生成建筑节点方案 DXF，支持就同一份图继续调整、复量和核对。1.5.2 增加旧 DXF 共享图块内单处文字修改。项目原件、图集、字库和测试图均不随技能分发。
 
-[开箱工场官网](https://openboxstudio.cn/) · [NodeCAD 产品说明与反馈](https://openboxstudio.cn/products/nodecad)
+[开箱工场官网](https://openboxstudio.cn/) · [NodeCAD 产品说明](https://openboxstudio.cn/products/nodecad) · [反馈使用问题](https://openboxstudio.cn/feedback?product=nodecad)
 
-## 下载 1.5.2
+## 下载 1.5.3
 
 | 使用环境 | 技能包 | 加载方式 |
 | --- | --- | --- |
 | WorkBuddy | [nodecad-workbuddy.zip](nodecad-workbuddy.zip) | 在技能页选择导入本地 ZIP。需要头像时可取用 [PNG](nodecad-avatar.png)。 |
 | Codex | [nodecad-codex.zip](nodecad-codex.zip) | 解压，将 `nodecad` 目录放入技能目录。 |
 
-两个包都包含脚本源码、方法说明和示例参数。Codex 包使用 `metadata.version` 声明版本，预检按对应格式读取。WorkBuddy 包使用顶层版本字段。1.5.2 已完成本地回归和 CAD 复开验证，尚未完成本版 WorkBuddy 客户端全流程验证。
+两个包都包含脚本源码、方法说明和示例参数。Codex 包使用 `metadata.version` 声明版本，预检按对应格式读取。WorkBuddy 包使用顶层版本字段。1.5.3 为 WorkBuddy 增加了可选的官网反馈入口。完整交付图纸后或用户主动询问时可显示一次。链接只包含产品编号，需自行点击，不会自动传送图纸或对话内容。绘图与旧图局改功能沿用 1.5.2。本版已复测安装包预检、外窗绘制与复量、地材 SVG 及旧图工具入口。WorkBuddy 客户端全流程仍待实测。
 
 ## 先试一个任务
 
