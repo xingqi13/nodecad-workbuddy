@@ -1,25 +1,47 @@
-# NodeCAD 建筑节点与大样助手
+# NodeCAD 建筑节点大样助手
 
-NodeCAD 是面向建筑节点分析与 CAD 绘图的 AI 技能，可用于参考图识读、授权图集与规范线索检索、构造层次分析，以及节点大样的绘制和检查。技能支持 WorkBuddy 格式，也可由支持 SKILL.md 的智能体按其规则加载。
+NodeCAD 按中文要求生成建筑节点方案 DXF，支持就同一份图继续调整、复量和核对。1.5.2 增加旧 DXF 共享图块内单处文字修改。项目原件、图集、字库和测试图均不随技能分发。
 
-## 1.2.0 离线使用
+## 下载 1.5.2
 
-下载 [WorkBuddy 导入包](nodecad-workbuddy.zip)，在 WorkBuddy 技能页上传 ZIP。用于 Codex 时，下载 [Codex 技能包](nodecad-codex.zip)，将包内的 nodecad 目录放入技能目录。头像可单独取用 [512 px PNG](nodecad-avatar.png)。
+| 使用环境 | 技能包 | 加载方式 |
+| --- | --- | --- |
+| WorkBuddy | [nodecad-workbuddy.zip](nodecad-workbuddy.zip) | 在技能页选择导入本地 ZIP。需要头像时可取用 [PNG](nodecad-avatar.png)。 |
+| Codex | [nodecad-codex.zip](nodecad-codex.zip) | 解压，将 `nodecad` 目录放入技能目录。 |
 
-首次试用可以直接说「没有本地图集，画一个干区地砖接浮铺木地板的剖面。两侧构造厚均为 45 mm，标出木侧净缝和盖条搭接」。包内有可调整的示例参数、室内和外围护构造指南、连续尺寸链和纸面表达方法。仅做构造分析、尺寸复核或审图时，直接读取技能即可。
+两个包都包含脚本源码、方法说明和示例参数。Codex 包使用 `metadata.version` 声明版本，预检按对应格式读取。WorkBuddy 包使用顶层版本字段。1.5.2 已完成本地回归和 CAD 复开验证，尚未完成本版 WorkBuddy 客户端全流程验证。
 
-## 离线出图
+## 先试一个任务
 
-解压后在 nodecad 目录运行。地材交接 SVG 只需 Python 3.11+，使用系统浏览器即可打开。两个屋面 DXF 示例另需安装 scripts/requirements.txt 中的 ezdxf。
+- **旧图局改**　“左右两处都写着窗台做法，先帮我定位，只把左边这一处改成窗台详图，右边别动。另存后复核。”
+- **外窗成对绘制**　“画同一樘窗的上口和窗台。过梁宽 200，压顶宽 240，外边齐平，框外边往里 90，向外排水 5%，其他参数按示例。出图后复量。”
+- **地材追改**　“木地板改成 17 毫米，只调整木侧找平层，保持两侧完成面齐平。”
+
+旧图功能支持 UTF-8 文本 DXF 中普通共享块内的单行 TEXT。建议用副本，先查原文和插入路径，再预览、另存并复核其他引用。遇到多处匹配需说明位置。裁剪、动态块、复杂嵌套等情况可能被拦截。DWG 需先用原生 CAD 从副本导出 DXF。详见包内 `references/instance-edit.md`。
+
+## 本地运行
+
+Python 3.11 或更高版本。DXF 工具依赖 ezdxf 1.4.5。可在独立环境按 `scripts/requirements.txt` 安装。地材 SVG 示例只需 Python 标准库。在解压后的 `nodecad` 目录执行，输出请使用未占用的新路径。
 
 ```bash
-python scripts/floor_section.py --params examples/floor-study.json --out floor.svg
-python scripts/nodecad.py --params examples/parapet-test.json --out parapet.dxf
-python scripts/detail_redraw.py --config examples/flashing-study-test.json --out flashing.dxf
+python -B -X utf8 scripts/preflight.py
+python -B -X utf8 scripts/window_pair.py draw --width 240 --head-width 200 --frame-x 90 --slope 5 --out A
+python -B -X utf8 scripts/window_pair.py check --head A/head.dxf --sill A/sill.dxf --params A/window.json
+python -B -X utf8 scripts/floor_section.py --params examples/floor-study.json --out floor.svg
 ```
 
-参数文件采用演示工况。墙身、窗洞、灯槽、门套、湿区及地下节点可用包内方法按项目分析、审图或另行绘制。详图做法引用、产品性能、标准现行性和出图比例须结合对应原页、设备和项目核验。包内提供原创方法和引用线索，第三方图集、规范原文、工程图纸和字体由使用者按需取得。
+准备好授权的 DXF 副本后，可先用只读检索查找文字。以下 `source.dxf` 需换成自己的文件。
+
+```bash
+python -B -X utf8 scripts/old_note.py scan source.dxf --expect "窗台做法"
+```
+
+其他入口包括女儿墙、屋面泛水、窗眉、外窗台和地材交接。具体参数、边界及复量方法见包内 `references/tools.md`。示例数字仅用于练习。实际设计、规范适用性、字体和出图效果需结合项目条件在目标 CAD 中复核。
+
+## 重新构建
+
+在仓库根目录执行 `python build_packages.py`，默认读取仓库中的 WorkBuddy 源码包，在新建的 `dist` 目录生成两个 ZIP。如需从解压后的 WorkBuddy 目录构建，可运行 `python build_packages.py --source nodecad --out dist-local`。构建脚本只收录指定的 33 个文件。
 
 ## 许可
 
-代码和本仓库原创文档采用 MIT 许可，见 `LICENSE`。第三方依赖分别遵循各自许可；生成头像作为本项目附带资产提供。示例数字仅为测试假设。
+代码和本仓库原创文档使用 MIT 许可，见 [LICENSE](LICENSE)。第三方依赖遵循各自许可。图集、规范原文、工程图纸和字体由使用者按需取得授权。
