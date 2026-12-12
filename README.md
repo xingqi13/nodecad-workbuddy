@@ -2,6 +2,8 @@
 
 NodeCAD 按中文要求生成建筑节点方案 DXF，支持就同一份图继续调整、复量和核对。1.5.2 增加旧 DXF 共享图块内单处文字修改。项目原件、图集、字库和测试图均不随技能分发。
 
+[开箱工场官网](https://openboxstudio.cn/) · [NodeCAD 产品说明与反馈](https://openboxstudio.cn/products/nodecad)
+
 ## 下载 1.5.2
 
 | 使用环境 | 技能包 | 加载方式 |
