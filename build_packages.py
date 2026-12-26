@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.5.3'
+VERSION = '1.6.1'
 FILES = (
     'LICENSE', 'SKILL.md', 'assets/icon.png', 'scripts/requirements.txt',
     *('examples/' + n + '.json' for n in ('flashing-study-test', 'floor-study', 'parapet-test')),
@@ -49,15 +49,10 @@ def codex_variant(data):
     result[entry] = ('---\n' + '\n'.join(fields) + f'\nmetadata:\n  version: "{VERSION}"\n---\n' + body).encode()
     preflight = 'nodecad/scripts/preflight.py'
     script = data[preflight].decode('utf-8')
-    old = 'header = rows[1:rows.index("---", 1)]'
+    old = 'PACKAGE = "workbuddy"'
     if script.count(old) != 1:
         raise ValueError('Unexpected preflight format')
-    new = old + """
-                if len(header) != 4 or header[-2:] != ["metadata:", f'  version: "{VERSION}"']:
-                    errors.append("SKILL.md metadata.version 与当前版本不一致")
-                else:
-                    header = header[:-2] + ["version: " + VERSION]"""
-    result[preflight] = script.replace(old, new).encode()
+    result[preflight] = script.replace(old, 'PACKAGE = "codex"').encode()
     return result
 
 
