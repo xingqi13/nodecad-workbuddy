@@ -1,6 +1,6 @@
 # NodeCAD 建筑节点大样助手
 
-NodeCAD 1.7.0 支持用中文条件表生成可编辑的成套建筑图，修改参数后另存新版，按图号复核原生标注、门窗统计与变更。还可独立绘制节点和卫生间详图，或在旧 DXF 中只改一处单行说明。两个下载包使用相同的出图工具。
+NodeCAD 1.8.0 可从三层办公楼的中文条件表或 JSON 选出 13 张建筑节点大样中的一张或多张，独立生成可编辑 DXF 和原生尺寸复量表。可按同一樘窗核对洞宽、窗框和安装缝，也可把楼梯踏步与扶手放在一起校核。另支持成套建筑工作样图、按参数改版和旧 DXF 单处说明修改。
 
 [开箱工场官网](https://openboxstudio.cn/) · [NodeCAD 产品说明](https://openboxstudio.cn/products/nodecad) · [反馈使用问题](https://openboxstudio.cn/feedback?product=nodecad)
 
@@ -8,8 +8,22 @@ NodeCAD 1.7.0 支持用中文条件表生成可编辑的成套建筑图，修改
 
 | 使用环境 | 技能包 | 加载方式 |
 | --- | --- | --- |
-| WorkBuddy 1.7.0 | [nodecad-workbuddy.zip](nodecad-workbuddy.zip) | 在技能页选择导入本地 ZIP。需要头像时可取用 [PNG](nodecad-avatar.png)。 |
-| Codex 1.7.0 | [nodecad-codex.zip](nodecad-codex.zip) | 解压，将 `nodecad` 目录放入技能目录。 |
+| WorkBuddy 1.8.0 | [nodecad-workbuddy.zip](nodecad-workbuddy.zip) | 在技能页选择导入本地 ZIP。需要头像时可取用 [PNG](nodecad-avatar.png)。 |
+| Codex 1.8.0 | [nodecad-codex.zip](nodecad-codex.zip) | 解压，将 `nodecad` 目录放入技能目录。 |
+
+## 按部位出大样
+
+试着说“用花园办公楼示例，单出同一樘窗的上口、窗台和左右侧口。列出洞宽、框宽和两侧安装缝，附尺寸复量表。”
+
+| 部位 | 建施图号 | 核对内容 |
+| --- | --- | --- |
+| 南外墙与窗 | 36、51、55 | 窗号、窗台标高、预留洞宽与框边安装缝 |
+| 檐沟与勒脚 | 52、54 | 檐口外皮、沟体、室外高差、散水和防潮收口 |
+| 湿区 | 53、56 | 门槛、地漏标高、降板、套管及环隙 |
+| 独立构造示例 | 57、58、59、60 | 外墙变形缝、平屋面女儿墙、地下墙脚施工缝和外墙穿管 |
+| 楼梯 | 61、62 | 首末步、平台、扶手坡度、定位和回墙余量 |
+
+可在 `--sheets` 后只列需要的图号。建施-57 至 60 的构造条件独立试设，是否适用于主体须另行确认。合成样例只供练习与深化，实际工程请按项目条件校审。命令和适用范围见解压后的 `building/节点大样.md`。
 
 ## 先试一套图
 
@@ -38,6 +52,8 @@ Python 3.11 或更高版本。DXF 工具依赖 ezdxf 1.4.5。可在独立环境�
 
 ```bash
 python -B -X utf8 scripts/preflight.py
+python -B -X utf8 building/details.py draw building/office/garden.json --sheets 36 51 55 --out window-details
+python -B -X utf8 building/details.py check window-details
 python -B -X utf8 building/work.py check "building/brief/examples/单层-A.csv"
 python -B -X utf8 building/work.py draw "building/brief/examples/单层-A.csv" --out first
 python -B -X utf8 building/work.py check first
@@ -49,7 +65,7 @@ python -B -X utf8 scripts/window_pair.py check --head A/head.dxf --sill A/sill.d
 python -B -X utf8 scripts/floor_section.py --params examples/floor-study.json --out floor.svg
 ```
 
-成套图默认输出 DXF。若需另存 DWG 和 A3 电子图册，先执行 `python -B -X utf8 building/native3/plot.py --check-env`。测试环境为 Windows、简体中文 AutoCAD 2021、DWG To PDF.pc3、monochrome.ctb、中文仿宋和黑体、pdftoppm 及 `building/requirements.txt` 所列 Python 依赖。预检通过后在成套出图命令末尾加 `--cad`，选择新的输出目录。详见 `building/README.md`。
+成套图默认输出 DXF。若需另存 DWG 和 A3 电子图册，先执行 `python -B -X utf8 building/native3/plot.py --check-env`。测试环境为 Windows、简体中文 AutoCAD 2021、DWG To PDF.pc3、monochrome.ctb、中文仿宋和黑体、pdftoppm 及 `building/requirements.txt` 所列 Python 依赖。预检通过后在大样或成套出图的 draw 命令末尾加 `--cad`，选择新的输出目录。详见 `building/README.md`。
 
 准备好授权的 DXF 副本后，可先用只读检索查找文字。以下 `source.dxf` 需换成自己的文件。
 
@@ -61,12 +77,12 @@ python -B -X utf8 scripts/old_note.py scan source.dxf --expect "窗台做法"
 
 ## 重新构建
 
-在仓库根目录执行 `python build_packages.py`，默认读取仓库中的 WorkBuddy 源码包，在新建的 `dist` 目录生成两个 ZIP。如需从解压后的 WorkBuddy 目录构建，可运行 `python build_packages.py --source nodecad --out dist-local`。构建脚本只收录指定的 229 个文件，排除项目私图、图集、测试输出及字库。
+在仓库根目录执行 `python build_packages.py`，默认读取仓库中的 WorkBuddy 源码包，在新建的 `dist` 目录生成两个 ZIP。如需从解压后的 WorkBuddy 目录构建，可运行 `python build_packages.py --source nodecad --out dist-local`。构建脚本只收录指定的 247 个文件，排除项目私图、图集、测试输出及字库。
 
 ## 下载包 SHA-256
 
-- `nodecad-workbuddy.zip`　`122e5d97fbf728d532efee1d0502c96d9d1047e763d0bb341ffd897a5ae07ffe`
-- `nodecad-codex.zip`　`d122c564ef1ac0b1f4044f378e4e43b7c74ff2a25072932c8de84ed910289b57`
+- `nodecad-workbuddy.zip`　`95cc290ad46964ffc850e6d1147d6e0c7ed005f6fe5ddacac2bac73b856008d2`
+- `nodecad-codex.zip`　`9d34d7cd7fbe761ac4bc6d085afa0db496fe99663de6fe81b919a68d9d2b25f9`
 
 ## 许可
 

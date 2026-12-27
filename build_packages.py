@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.7.0'
+VERSION = '1.8.0'
 FILES = (
     'LICENSE',
     'SKILL.md',
@@ -165,16 +165,33 @@ FILES = (
     'building/catalog/tool/scripts/wall_plate.py',
     'building/catalog/tool/scripts/window_plate.py',
     'building/catalog/tool/series.json',
+    'building/details.py',
     'building/native3/plot.py',
     'building/native3/prepare_pdf.py',
     'building/office/audit3.py',
+    'building/office/basementdetail.py',
+    'building/office/ceil3.py',
     'building/office/courtyard.json',
+    'building/office/eavedetail.py',
     'building/office/elev3.py',
+    'building/office/fitout3.py',
     'building/office/garden.json',
+    'building/office/handraildetail.py',
+    'building/office/jambdetail.py',
+    'building/office/jointdetail.py',
     'building/office/model3.py',
     'building/office/office.py',
+    'building/office/parapetdetail.py',
+    'building/office/pipedetail.py',
     'building/office/plans3.py',
+    'building/office/plinthdetail.py',
     'building/office/sheets3.py',
+    'building/office/sleevedetail.py',
+    'building/office/stairdetail.py',
+    'building/office/storm3.py',
+    'building/office/wall3.py',
+    'building/office/wetdetail.py',
+    'building/office/windowdetail.py',
     'building/requirements.txt',
     'building/siteplan/draw.py',
     'building/siteplan/layout.py',
@@ -205,6 +222,7 @@ FILES = (
     'building/wetroom/views.py',
     'building/work.py',
     'building/制图校核表.md',
+    'building/节点大样.md',
     'examples/flashing-study-test.json',
     'examples/floor-study.json',
     'examples/parapet-test.json',
@@ -288,7 +306,9 @@ def main():
         dest = args.out / f'nodecad-{target}.zip'
         with ZipFile(dest, 'x') as archive:
             for name in PATHS:
-                archive.writestr(ZipInfo(name, (2026, 12, 12, 0, 0, 0)), data[name], compress_type=ZIP_DEFLATED)
+                info = ZipInfo(name, (2026, 12, 27, 22, 40, 0))
+                info.create_system = 0
+                archive.writestr(info, data[name], compress_type=ZIP_DEFLATED, compresslevel=6)
         with ZipFile(dest) as archive:
             if archive.testzip() or archive.namelist() != PATHS:
                 raise ValueError('Invalid package')
