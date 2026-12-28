@@ -6,6 +6,8 @@ NodeCAD 1.8.0 可从三层办公楼的中文条件表或 JSON 选出 13 张建�
 
 ## 下载
 
+[WorkBuddy 商城上传专用包 1.8.0](store/nodecad-workbuddy.zip) 采用两级目录，供平台上传校验。商城审核与上架状态以原商品页为准。解压后按包内 SKILL.md 使用，入口为 details.py 和 catalog/catalog.py。SHA-256 为 78510e8370c0b8934ce6a9f0651f19f3c78d81543f6423e2ae2ace43626451b2。
+
 | 使用环境 | 技能包 | 加载方式 |
 | --- | --- | --- |
 | WorkBuddy 1.8.0 | [nodecad-workbuddy.zip](nodecad-workbuddy.zip) | 在技能页选择导入本地 ZIP。需要头像时可取用 [PNG](nodecad-avatar.png)。 |
